@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Distillation Sprint</title>
-<meta name="claude:search" content="Presentación cinematográfica en 3D para un taller de automatización con IA. Diecinueve escenas a pantalla completa con miles de puntos que forman una cabeza, una gota, un móvil que observa cómo se trabaja, un mapa de proceso, las piezas del sistema, un cursor que se multiplica y un mar. Se avanza con flechas, clic o mando, e incluye un prompt para copiar. Estilo keynote inmersiva con WebGL y Three.js.">
+<meta name="claude:search" content="Presentación cinematográfica en 3D para un taller de automatización con IA. Diecinueve escenas a pantalla completa con miles de puntos que forman una cabeza, una gota, un móvil que observa cómo se trabaja, un mapa de proceso, las piezas del sistema, un cursor que se multiplica y un mar. Lleva un vídeo corto. Se avanza con flechas, clic o mando, e incluye un prompt para copiar. Estilo keynote inmersiva con WebGL y Three.js.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,7 +212,9 @@ No inventes datos, precios ni accesos. No envíes nada a nadie.</pre>
 </section>
 
 <section id="cursores" class="light">
+<style>#vid{position:absolute;left:52.5%;top:4.6%;width:calc(42.6*var(--u));height:calc(51*var(--u));object-fit:cover;object-position:50% 22%;background:#0b0b0c;transform:perspective(1500px) rotateY(-5deg);box-shadow:0 0 calc(9*var(--u)) rgb(190 215 235/.26)}</style>
   <div class="box" style="left:5.8%;top:22%;width:42%"><h2 style="font-size:calc(3.9*var(--u))">Decenas de cursores.<br>Un solo ordenador.</h2><p data-s="1" style="font:800 calc(4*var(--u))/1.1 Unbounded,sans-serif;letter-spacing:-.035em;color:#ff4a54;margin-top:calc(3*var(--u))">Esto es ambición.</p></div>
+  <video id="vid" src="cursores.mp4" muted loop playsinline preload="auto" aria-label="Un portátil con muchos cursores moviéndose a la vez, cada uno con el nombre de una IA"></video>
 </section>
 
 <section id="ambicion" class="light">
@@ -303,6 +305,7 @@ function pinta(dir=1){
   sec.querySelectorAll('[data-x]').forEach(e=>e.classList.toggle('out',paso>+e.dataset.x));
   sec.querySelectorAll('[data-en]').forEach(e=>e.classList.toggle('in',e.dataset.en.split(' ').includes(String(paso))));
   sec.querySelectorAll('.nota').forEach(e=>e.classList.toggle('in',+e.dataset.n<=paso));
+  {const v=$('#vid');if(s.id==='cursores'){if(v.paused){v.currentTime=0;v.play()?.catch?.(()=>{})}}else if(!v.paused)v.pause()}
   if(s.id==='taller')$$('.tr').forEach((e,i)=>e.classList.toggle('on',i<=paso));
   if(s.id==='pasos'){$$('.bl').forEach((e,i)=>e.classList.toggle('ok',i<paso));const d=REST[paso];if(d!==bola.a){bola.de=[...bola.a];bola.r0=bola.rot;bola.a=d;bola.t0=reloj()}}
   $('#num').textContent=`${cur+1} / ${S.length}`;
@@ -559,7 +562,7 @@ const F={
   if(p<2){const t=trama('cur',420,660,3300,bj(33)),k=7.6;for(const[x,y,q]of t)pon(5+x*k,-.05+y*k,0,q?RED:INK,t.s*k*1.12,0,1.5,.17,-.7);return{rev:p?0:.8,dur:p?.6:2,idle:0}}
   if(p===2){const t=trama('cab2',700,720,6700,x=>perfil(x,0)),k=9.1;for(const[x,y,q]of t)pon(4.3+x*k,y*k-.35,0,q?RED:INK,t.s*k*1.02);return{rev:.8,dur:2,idle:.008}}
   const t=trama('cur2',420,660,74,x=>{x.translate(8,8);x.fillStyle='#111';flecha(x,33)});for(let i=0;i<64;i++){const c=i%8,f=i/8|0,X=.55+c*1.12+(rnd()-.5)*.7,Y=4.3-f*1.2+(rnd()-.5)*.6,k=.75+rnd()*.75,co=i%3?INK:RED,u=rnd()*TAU,v=rnd()*TAU,a=.35+rnd()*.75,w=-(.7+rnd()*1.1);for(const[x,y]of t)pon(X+x*k,Y+y*k,i*.01,co,t.s*k*1.25,u,v,a,w)}return{rev:1.4,dur:1.7,idle:0}},
- cursores(){const t=trama('cur2',420,660,74,x=>{x.translate(8,8);x.fillStyle='#111';flecha(x,33)});for(let i=0;i<72;i++){const c=i%9,f=i/9|0,X=.3+c*1.08+(rnd()-.5)*.7,Y=4.4-f*1.24+(rnd()-.5)*.6,k=.7+rnd()*.8,co=i%3?[.86,.84,.8]:RED,u=rnd()*TAU,v=rnd()*TAU,a=.35+rnd()*.7,w=-(.7+rnd());for(const[x,y]of t)pon(X+x*k,Y+y*k,i*.008,co,t.s*k*1.25,u,v,a,w)}return{rev:1,dur:1.8,idle:0}},
+ cursores(){const t=trama('cur2',420,660,74,x=>{x.translate(8,8);x.fillStyle='#111';flecha(x,33)});for(let i=0;i<26;i++){const X=-8.4+rnd()*9.4,Y=i%2?3.75+rnd()*1.2:-3.1-rnd()*1.7,k=.45+rnd()*.7,co=i%3?[.62,.6,.57]:RED,u=rnd()*TAU,v=rnd()*TAU;for(const[x,y]of t)pon(X+x*k,Y+y*k,0,co,t.s*k*1.25,u,v,.2+rnd()*0+.25*(i%4)/3,-(.6+(i%5)*.2))}return{rev:1,dur:1.8,idle:0}},
  ambicion(){for(let i=0;i<7000;i++){const c=i%100,f=i/100|0;pon((c-49.5)*.42+(f%2)*.21,0,2.6-f*.6,WH,.085+(i%37?0:.12))}return{ola:.62,rev:.8,dur:2.3,idle:0}},
  cierre(){for(let i=0;i<420;i++){const f=i%6,s=.24,y=PF+s/2,u=.08+f*.13;pon(lerp(7.6,13.4,u),y,10,i%11?WH:INK,s,lerp(PX0+.12,PX1-.12,u),y,-1.5,.035)}return{rev:.2,idle:0}}
 };
